@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Інженерний калькулятор</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Інженерний калькулятор</h1>
+
+    <section class="card">
+      <h2>Вираз</h2>
+      <label for="expr">Введіть вираз (наприклад: 2*(5+3)^2, sin(30), log(1000))</label>
+      <div class="row">
+        <input id="expr" type="text" placeholder="Вираз" />
+        <button id="evalBtn">Обчислити</button>
+      </div>
+      <p class="result" id="exprResult">Результат: -</p>
+      <p class="hint">Підтримка: +, -, *, /, ^, sqrt(x), log(x), ln(x), sin/cos/tan (в градусах)</p>
+    </section>
+
+    <section class="card">
+      <h2>Закон Ома</h2>
+      <p>Заповніть будь-які 2 поля, третє обчислиться автоматично.</p>
+      <div class="grid3">
+        <div>
+          <label for="voltage">U (В)</label>
+          <input id="voltage" type="number" step="any" placeholder="Напруга" />
+        </div>
+        <div>
+          <label for="current">I (А)</label>
+          <input id="current" type="number" step="any" placeholder="Струм" />
+        </div>
+        <div>
+          <label for="resistance">R (Ом)</label>
+          <input id="resistance" type="number" step="any" placeholder="Опір" />
+        </div>
+      </div>
+      <button id="ohmBtn">Розрахувати</button>
+      <p class="result" id="ohmResult">Результат: -</p>
+    </section>
+
+    <section class="card">
+      <h2>Конвертер одиниць</h2>
+      <div class="row wrap">
+        <select id="converterType">
+          <option value="length">Довжина (м, см, мм, дюйм, фут)</option>
+          <option value="pressure">Тиск (Па, кПа, бар, psi)</option>
+          <option value="energy">Енергія (Дж, кДж, кал, кВт·год)</option>
+        </select>
+      </div>
+      <div class="grid3">
+        <div>
+          <label for="fromUnit">З</label>
+          <select id="fromUnit"></select>
+        </div>
+        <div>
+          <label for="toUnit">В</label>
+          <select id="toUnit"></select>
+        </div>
+        <div>
+          <label for="unitValue">Значення</label>
+          <input id="unitValue" type="number" step="any" placeholder="0" />
+        </div>
+      </div>
+      <button id="convertBtn">Конвертувати</button>
+      <p class="result" id="convResult">Результат: -</p>
+    </section>
+
+    <section class="card">
+      <h2>Конвертер валют</h2>
+      <p>Курси завантажуються з Minfin.</p>
+      <div class="grid3 currency-grid">
+        <div>
+          <label for="currencyFrom">З</label>
+          <select id="currencyFrom"></select>
+        </div>
+        <div class="swap-cell">
+          <label class="swap-label" for="currencySwapBtn">Обмін</label>
+          <button id="currencySwapBtn" type="button" class="swap-btn" aria-label="Замінити валюти місцями">&#8646;</button>
+        </div>
+        <div>
+          <label for="currencyTo">В</label>
+          <select id="currencyTo"></select>
+        </div>
+        <div>
+          <label for="currencyAmount">Сума</label>
+          <input id="currencyAmount" type="text" inputmode="decimal" placeholder="1 000 000" />
+        </div>
+      </div>
+      <div class="row wrap">
+        <button id="currencyConvertBtn">Конвертувати валюту</button>
+        <button id="currencyRefreshBtn" type="button">Оновити курси</button>
+      </div>
+      <p class="result" id="currencyResult">Результат: -</p>
+      <p class="hint" id="currencyMeta">Джерело: -</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
